@@ -43,7 +43,7 @@ public class BastionNetworkPlugin: CAPPlugin {
     }
 
     private func readPortListConfig(_ key: String) -> [UInt16]? {
-        guard let values: [Int] = getConfig().getArray(key) else { return nil }
+        guard let values = getConfig().getArray(key) as? [Int] else { return nil }
         return values.map { UInt16($0) }
     }
 
